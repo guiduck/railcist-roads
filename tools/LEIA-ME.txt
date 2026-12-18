@@ -1,0 +1,29 @@
+RAILCIST ROADS     /     DEMO v{version}     /     WINDOWS 64 BITS
+T17   •   Cooperativa de Nara   •   Matrícula 041
+
+Extraia o ZIP inteiro e abra “Railcist Roads Demo v{version}.exe”.
+O jogo funciona offline. Não precisa instalar o Godot.
+
+Seu primeiro plantão
+
+1. Deixe o treinamento ligado. Projete a ferrovia, escolha as paradas
+   em dourado e confirme a construção. A tecla 1 sugere uma rota.
+2. Antes de partir, observe as travessias. Clique nos moradores para ler
+   as histórias. A e D mudam a via enquanto a chave estiver livre.
+3. G chama o guarda uma vez por plantão. Espaço freia no último sinal.
+   Atrasos custam salário. Uma morte cancela o pagamento e gera multa.
+4. Depois do último trecho, clique no chão para andar. Tab abre o mapa
+   e o bonde. Leve o jantar para casa e confira as contas no quarto.
+   Dormir salva o progresso automaticamente neste computador.
+
+Esc abre a pausa durante a viagem. Ali você pode ajustar volume, tremor
+e tempo de decisão. A demo contém acidentes fatais e desmembramento em
+voxel. Ative “Impacto reduzido” antes da viagem se preferir.
+
+Para ajudar no teste
+
+Conte a quem enviou a demo em que momento ficou em dúvida, qual escolha
+foi mais difícil e se sentiu vontade de jogar mais um dia. Se algo travar,
+informe a versão, a cidade, a última ação e, se possível, mande uma captura.
+
+https://github.com/guiduck/railcist-roads/releases

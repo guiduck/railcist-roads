@@ -1,12 +1,16 @@
 # Railcist Roads
 
+**[Baixar a demo v0.1.0 · Windows 64 bits](https://github.com/guiduck/railcist-roads/releases/download/v0.1.0/Railcist-Roads-Demo-v0.1.0-Windows-x64.zip)** · [Versões](VERSOES.md) · [Relatar problema](https://github.com/guiduck/railcist-roads/issues)
+
 Você é o maquinista 041 da cooperativa de Nara. Além de dirigir o T17, você participa do projeto da linha. A família acompanha você de março de 1997 a fevereiro de 1998. São três países fictícios, seis estadias, 30 plantões e 80 trechos.
 
 **Conteúdo** — Acidentes fatais com personagens adultos, sangue e desmembramento em blocos. Para pular o efeito visual, pressione Esc e selecione **Impacto reduzido** antes de liberar o trem.
 
 ## Jogar
 
-Abra [Railcist Roads.exe](build/ruas/Railcist%20Roads.exe). Para editar, importe [project.godot](project.godot) no Godot 4.6.1 e pressione F5.
+Extraia o ZIP da demo e abra **Railcist Roads Demo v0.1.0.exe**. O arquivo LEIA-ME inclui os controles para o primeiro turno. A demo roda offline e inclui toda a campanha atual. Se já jogava o protótipo neste computador, ela usa o mesmo progresso local.
+
+Para editar, importe [project.godot](project.godot) no Godot 4.6.1 e pressione F5. Para gerar o ZIP, consulte [Como empacotar](VERSOES.md#como-empacotar).
 
 ### Estadia e transferências
 
@@ -25,7 +29,7 @@ Cada região cobre dois meses em cinco datas jogáveis. A escala muda de sentido
 
 A Rádio Operária anuncia a guerra no norte. O Conselho Ferroviário envia um malote no último trem de cada plantão. No Vale do Ferro e na Planície do Cobre, a viagem sai às 18h35 e vence às 18h52. Nas outras regiões, sai às 20h15 e vence às 20h38. Leve-o no prazo e sem vítimas. Veja o resultado no comprovante, no acerto e na contagem do contrato. Os malotes não geram multa extra.
 
-A marcha original [Linha de Cobre](build/Linha%20de%20Cobre.wav) acompanha a viagem. **Esc → Música** controla a trilha separadamente de chuva, motor, sino e buzina. Veja a [análise do primeiro turno e das quatro estratégias](planejamento/primeiro-turno.md).
+A marcha original [Linha de Cobre](tools/linha_de_cobre.py) acompanha a viagem. **Esc → Música** controla a trilha separadamente de chuva, motor, sino e buzina. Veja a [análise do primeiro turno e das quatro estratégias](planejamento/primeiro-turno.md).
 
 Na abertura, a placa do T17 mostra a saída e os prazos. Compare o dinheiro no bolso com as contas previstas antes de sair. Na pausa, **Esc** abre os atalhos da etapa atual. O jogo lembra o tempo de decisão, o som, o tremor e a intensidade dos acidentes neste computador.
 
@@ -131,7 +135,7 @@ python tools/choices_server.py --db "$env:LOCALAPPDATA\RailcistChoices.sqlite3"
 
 ```powershell
 $env:RAILCIST_STATS_URL = 'http://127.0.0.1:8751'
-& '.\build\ruas\Railcist Roads.exe'
+& '.\DEMO-ATUAL\JOGAR\Railcist Roads Demo v0.1.0.exe'
 ```
 
 Quando há um servidor configurado, o jogo consulta `GET /v1/choices/<código da situação>` na chegada. A consulta não inclui o perfil nem a resposta. Havendo outras viagens, o resumo da comunidade aparece automaticamente. Se a amostra estiver vazia ou a conexão falhar, o resumo identifica as viagens deste PC.

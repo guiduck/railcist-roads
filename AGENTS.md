@@ -128,11 +128,13 @@ A comparação por situação é implementada por `game/choices.gd` nos estados 
 
 ## Como verificar alterações
 
+Consulte [VERSOES.md](VERSOES.md) antes de distribuir. O código da demo usa `application/config/version` para o título e o pacote. Os arquivos de distribuição ficam em `DEMO-ATUAL`. Use `build` para testes e preserve `build/historico`. O ZIP para amigos e o SHA-256 vão em GitHub Releases. Não inclua executáveis, capturas ou arquivos pessoais no Git.
+
 Execute no PowerShell a partir da raiz. Ajuste o caminho se o editor estiver em outra máquina. Neste computador existe também o Godot 4.8. Use o 4.6.1 para combinar com o modelo de exportação Windows já instalado.
 
 ```powershell
 $godot = Join-Path $env:LOCALAPPDATA 'Programs\Godot\4.6.1-stable\Godot_v4.6.1-stable_win64_console.exe'
-New-Item -ItemType Directory -Force -Path build/ruas | Out-Null
+New-Item -ItemType Directory -Force -Path build/teste | Out-Null
 & $godot --headless --path . --import
 & $godot --headless --path . --script tests/duty.gd
 & $godot --path . --script tests/praca.gd --audio-driver Dummy --quit-after 120 -- --no-save
@@ -147,7 +149,7 @@ python -B tests/community.py $godot
 & $godot --headless --path . --script tests/line.gd
 & $godot --path . --script tests/preview.gd --audio-driver Dummy --quit-after 900
 & $godot --path .
-& $godot --headless --path . --export-release Windows 'build/ruas/Railcist Roads.exe'
+& $godot --headless --path . --export-release Windows 'build/teste/Railcist Roads.exe'
 ```
 
 O teste tracado cobre a seleção das cidades, o desenho e a geometria real nos dois sentidos. Compare mundo, montagem, projeto_curva e tracado_real. O teste regioes percorre os 80 trechos e verifica continuidade, mudanças de região, lojas e salvamentos. Confira rua0, conversa0, reencontro, ausencia, linha1, linha2, transferencia, linha4, regiao5 e rede_final. O teste de contrato percorre 15 trechos nos dois sentidos, valida a simulação da praça, os dois tipos de ficha, o celular, o histórico, as contas, o salvamento da linha e uma campanha sem mortes. Confira works.png, order.png, contrast.png, influence.png, hospedagem1.png, hospedagem2.png, sms.png e contract.png na pasta build. O teste mensal deve encerrar com zero falhas. O visual abre uma janela, avança artificialmente o relógio e salva capturas em `build`, incluindo `fx.png` e `pair.png` com violência voxel. Confira a mensagem final de sucesso do teste visual. Revise a junção entre mapa, posto e praça. Ao atravessar, o trem deve ficar sobre os trilhos, e os vagões devem seguir o mesmo ramal. Valide pausa, troca de direção, zoom e reinício. Verifique as duas contagens e os dois modos de impacto. Não use o roteiro acelerado como medição de desempenho.

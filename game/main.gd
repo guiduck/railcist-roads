@@ -102,6 +102,7 @@ func load_preferences(path=SETTINGS):
 	world.set_detail(reduced)
 
 func _ready():
+	get_window().title="Railcist Roads  |  Demo v"+ProjectSettings.get_setting("application/config/version")
 	get_tree().auto_accept_quit=false
 	add_child(world)
 	design.setup(world)
