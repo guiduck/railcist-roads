@@ -32,6 +32,8 @@ var sent=false
 var fetching=false
 var others=[]
 var lookup_id=0
+var census={}
+var ticket_guard={}
 
 func setup(save):
 	persist=save
@@ -73,6 +75,13 @@ func record(b,working):
 		tag+="|brigada-v3"
 	var scenario=tag.sha256_text()
 	var token=Crypto.new().generate_random_bytes(16).hex_encode()
+	census={}
+	ticket_guard={}
+	if working and not b.slips.is_empty() and b.slips.back().has("census"):
+		census=b.slips.back().census
+		census.key=scenario.left(16)
+		census.nonce=token.left(16)
+		census.waited=waited
 	payload={"id":token,"scene":scenario,"n":group,"lane":lane,"wait":wait,"fault":fault,"lost":b.lost.duplicate()}
 	var counts=cache.get_value("contagens",scenario,[])
 	if not (counts is Array) or counts.size()!=PEOPLE+group:
@@ -102,6 +111,10 @@ func fetch():
 	lookup_id+=1
 	var request_id=lookup_id
 	var token=payload.id
+	var entry=census
+	var width=local.size()
+	var guard=ticket_guard
+	var exclude=payload.duplicate(true) if sent else {}
 	var http=HTTPRequest.new()
 	add_child(http)
 	http.timeout=5
@@ -110,11 +123,13 @@ func fetch():
 	fetching=true
 	http.request_completed.connect(func(result,code,_headers,body):
 		http.queue_free()
+		var data=JSON.parse_string(body.get_string_from_utf8()) if result==HTTPRequest.RESULT_SUCCESS and code==200 else null
+		if entry and (not guard.has("submitted") or exclude) and data is Dictionary and valid_counts(data.get("counts"),width):
+			snapshot(entry,data.counts,exclude)
 		if token!=payload.id or request_id!=lookup_id:
 			return
 		fetching=false
 		if result==HTTPRequest.RESULT_SUCCESS and code==200:
-			var data=JSON.parse_string(body.get_string_from_utf8())
 			if data is Dictionary and data.get("counts")==[]:
 				status="Ainda não há respostas da comunidade."
 				return
@@ -143,6 +158,18 @@ func fetch():
 		fetching=false
 		status="Sem conexão."
 
+static func snapshot(entry,counts,exclude):
+	var n=int(counts[TOTAL])-int(not exclude.is_empty())
+	if n<=0 or counts.size()!=PEOPLE+entry.roll.size():
+		return
+	var a=int(counts[A])-int(exclude.get("lane",-1)==0)
+	var waited=int(counts[WAIT_OK]+counts[WAIT_LATE]+counts[WAIT_LOSS])-int(exclude.get("wait",0)>0)
+	var sample=[n,a,waited]
+	for i in range(entry.roll.size()):
+		sample.append(int(counts[PEOPLE+i])-int(i in exclude.get("lost",[])))
+	if sample.min()>=0 and sample.max()<=n and n>=entry.get("others",[0])[0]:
+		entry.others=sample
+
 func share():
 	if pending or endpoint.is_empty() or sent:
 		return
@@ -158,8 +185,14 @@ func share():
 	http.max_redirects=0
 	http.body_size_limit=4096
 	var token=payload.id
+	var entry=census
+	ticket_guard.submitted=true
 	http.request_completed.connect(func(result,code,_headers,body):
 		http.queue_free()
+		if entry and result==HTTPRequest.RESULT_SUCCESS and code==200:
+			var response=JSON.parse_string(body.get_string_from_utf8())
+			if valid_counts(response,PEOPLE+entry.roll.size()):
+				snapshot(entry,response,vote)
 		if payload.id!=token:
 			return
 		pending=false

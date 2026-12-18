@@ -157,10 +157,20 @@ func _ready():
 	sms.stream=preload("res://game/phone.gd").chime()
 	audio.sms=sms
 	persistent=get_tree().current_scene==self and not OS.get_cmdline_user_args().has("--no-save")
+	handoff.enabled=get_tree().current_scene==self
 	add_child(choices)
 	load_preferences()
 	choices.setup(persistent)
 	begin_contract()
+	if not persistent and OS.get_cmdline_user_args().has("--smoke-demo"):
+		get_tree().create_timer(1.0).timeout.connect(func():
+			if state=="morning" and not ui.targets.is_empty():
+				print("DEMO_READY")
+			shutdown()
+		)
+
+var dossier=preload("res://game/dossier_ui.gd").new()
+var handoff=preload("res://game/handoff.gd").new()
 
 func start_project():
 	if is_instance_valid(crew.shelter):
@@ -456,6 +466,9 @@ func checkpoint():
 		warn("Falha ao salvar o contrato neste computador.")
 
 func duty_key(code):
+	if state=="final" and code==KEY_TAB:
+		act("dossier")
+		return
 	if state=="atlas":
 		if code==KEY_ENTER:
 			act("launch")
@@ -640,6 +653,10 @@ func frame_crossing():
 
 func change(next:String):
 	var return_from=state
+	handoff.begin(self,return_from,next)
+	dossier.opened=false
+	if next=="final":
+		dossier.prepare(book)
 	if not (state=="cross" and next=="arrival" and consequence.kind=="fine"):
 		consequence.clear()
 	order_open=false
@@ -764,6 +781,14 @@ func filter_people(query):
 	ui.targets.clear()
 
 func act(action:String):
+	if dossier.opened:
+		dossier.handle(action)
+		ui.targets.clear()
+		return
+	if action=="dossier" and working and state=="final" and not (paused or phone or influence):
+		dossier.opened=true
+		ui.targets.clear()
+		return
 	if choices.opened or action=="compare":
 		if state in ["ticket","result"] and not paused and not influence and not phone:
 			choices.handle(action)
@@ -1059,6 +1084,9 @@ func mix_score(delta):
 	elif state in ["inspect","switch","cross","red","holding"]:
 		tones=-31.0
 		drums=-27.0 if state=="inspect" else -42.0
+	elif state=="project" or (handoff.active and handoff.planning):
+		tones=-17.0
+		drums=-52.0
 	elif state in ["morning","final"]:
 		drums=-38.0
 	elif state in ["arrival","ticket","result"]:
@@ -1085,6 +1113,19 @@ func _process(delta):
 	audio.engine.volume_db=move_toward(audio.engine.volume_db,-6 if moving and not paused and not phone and not influence and details<0 else -50,delta*44)
 	audio.rain.volume_db=(-26 if state=="morning" else -16 if room!=home else -21) if room.visible else lerpf(-8,-22,smoothstep(20,106,lens.size))
 	mix_score(delta)
+	if handoff.active:
+		handoff.tick(delta)
+		if handoff.active:
+			var sun=.41 if handoff.planning else .48
+			grade.set_shader_parameter("daylight",sun)
+			grade.set_shader_parameter("distance_mix",smoothstep(24,153,lens.size))
+			world.moon.light_energy=.93 if handoff.planning else .48
+			if not handoff.planning:
+				var ambient_dt=minf(delta,.1)
+				crew.shelter.animate(ambient_dt)
+				neighborhood.tick(ambient_dt,"inspect",survey,world.cam)
+				world.place_people(ambient_dt,survey,"inspect",handoff.elapsed)
+			return
 	if consequence.kind:
 		consequence.neutral()
 	if order_open or choices.opened or influence or phone or paused or details>=0 or citizen>=0 or manifest or feedback or directory:
@@ -1215,6 +1256,21 @@ func _process(delta):
 
 
 func _input(e):
+	if handoff.active:
+		if (e is InputEventKey and e.pressed and not e.echo and e.keycode in [KEY_ENTER,KEY_SPACE,KEY_ESCAPE]) or (e is InputEventMouseButton and e.pressed and e.button_index==MOUSE_BUTTON_LEFT):
+			handoff.finish()
+			ui.targets.clear()
+			ui.queue_redraw()
+		return
+	if dossier.opened:
+		if e is InputEventKey and e.pressed and not e.echo:
+			if e.keycode in [KEY_ESCAPE,KEY_TAB]:
+				act("close_file")
+			elif e.keycode in [KEY_LEFT,KEY_RIGHT]:
+				act("prev_file" if e.keycode==KEY_LEFT else "next_file")
+		elif e is InputEventMouseButton and e.pressed and e.button_index==MOUSE_BUTTON_LEFT:
+			act(ui.at(e.position))
+		return
 	if order_open:
 		if e is InputEventKey and e.pressed and e.keycode in [KEY_ESCAPE,KEY_ENTER,KEY_O]:
 			act("order")

@@ -67,6 +67,35 @@ func run():
 		c.handle("compare")
 		assert(c.survey.tab=="groups")
 		print("OK: dois clientes, comparação sem voto próprio e três recortes com cinco viagens.")
+		var reports=[]
+		for client in [c,peer]:
+			var duty=preload("res://game/duty.gd").new()
+			duty.prepare()
+			if client==c:
+				duty.halt()
+			else:
+				duty.selected=0
+			duty.resolve(false)
+			client.record(duty,true)
+			while client.fetching:
+				await process_frame
+			client.share()
+			while client.pending or client.fetching:
+				await process_frame
+			reports.append(duty)
+		assert(not reports[0].history.back().census.has("others"))
+		assert(reports[1].history.back().census.others==[1,1,1,0,0,0])
+		c.fetch()
+		while c.fetching:
+			await process_frame
+		assert(reports[0].history.back().census.others==[1,1,0,1,0,0])
+		var report=preload("res://game/dossier.gd").new()
+		report.prepare(reports[0])
+		report.source=1
+		report.recount()
+		assert(report.matched==1 and report.sample==1 and report.deaths==0 and report.encounters==3)
+		assert(report.rows.reduce(func(total,r):return total+r.other,0.0)==2)
+		print("OK: dossiê HTTP com a partida do outro cliente, sem o voto próprio.")
 	b.cases=true
 	b.lost=[]
 	c.record(b,false)

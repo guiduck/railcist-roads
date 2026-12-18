@@ -2,8 +2,9 @@
 
 | Ordem | Versão | O que mudou |
 | --- | --- | --- |
-| Atual | [Demo v0.1.0 · Ruas](https://github.com/guiduck/railcist-roads/releases/tag/v0.1.0) | Primeira distribuição em ZIP, com versão na janela, guia de teste e avisos do Godot. Inclui a campanha inteira do protótipo 17. |
-| Anterior | [17 · Ruas](https://github.com/guiduck/railcist-roads/tree/prototipo-17-ruas) | Ruas de comércio, interiores, bonde noturno e lembranças para a família. |
+| Atual | [Demo v0.2.0 · Dossiê do maquinista](https://github.com/guiduck/railcist-roads/releases/tag/v0.2.0) | Resultados por grupo, comparação com amigos por código e transições entre a mesa de projetos e a operação do T17. |
+| Anterior | [Demo v0.1.0 · Ruas](https://github.com/guiduck/railcist-roads/releases/tag/v0.1.0) | Primeira distribuição em ZIP, com versão na janela, guia de teste e avisos do Godot. Inclui a campanha inteira do protótipo 17. |
+| 17 | [17 · Ruas](https://github.com/guiduck/railcist-roads/tree/prototipo-17-ruas) | Ruas de comércio, interiores, bonde noturno e lembranças para a família. |
 | 16 | Passeio | Praça a pé, favores e descontos. |
 | 15 | Atlas | Rede editável entre países e cidades intermediárias. |
 | 14 | Regiões | Estadias, transferências e lojas. |

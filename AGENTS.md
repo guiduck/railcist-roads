@@ -38,6 +38,8 @@ A pergunta central para avaliar uma mudança é se o jogador consegue reconhecer
 
 17. O criador pediu ruas para explorar a pé, mais moradores, interiores acessíveis e uma identidade própria para cada cidade.
 
+18. O criador pediu o dossiê por grupo no fim da campanha, comparações com outros jogadores e mais continuidade entre a prancheta e a operação do T17.
+
 ## Referências para abrir antes de mexer no visual
 
 | Original aprovado | O que ele define | Uso na versão jogável |
@@ -53,6 +55,9 @@ Leia [PLANO.md](PLANO.md), [campanha](planejamento/campanha.md) e [arquitetura](
 ## Estado jogável
 
 ### Plantão da linha, modo inicial
+
+- Em `game/handoff.gd`, a apresentação usa o último quadro e a cena 3D nova. Começa em morning → project, brief → project, project → brief ou morning → brief. Não avance relógios, salário ou despacho durante a transição. Os testes com SceneTree ativam o efeito explicitamente em tests/dossie.gd.
+- `Duty.file_trip` guarda a ficha compacta de cada participante do dilema em `slip.census`. A contagem é por encontro e considera quem foi protegido. Não invente fichas antigas ou idades de figurantes. `game/dossier.gd` e `game/dossier_ui.gd` usam summary_trips para a estadia ou o contrato completo. `Choices` anexa as respostas externas por situação e subtrai o envio da viagem atual. A troca por código é local e não usa o perfil. Teste dossie, regioes e community antes de distribuir.
 
 - A identidade da cooperativa usa `assets/mark.svg` e `game/rail_style.gd` no HUD. Mantenha o losango, as asas e a matrícula em `game/train.gd` coerentes com a composição. Os sinetes de `game/station_style.gd` identificam os destinos no itinerário e nas flâmulas 3D. Compare wake, leg, contrast, motion_settings, lojas, dispatch e valley na pasta build. A paleta e os critérios de revisão ficam em [experiência](planejamento/experiencia.md).
 - Som, música, tempo de decisão, impacto e tremor usam `user://preferencias.cfg`. O treinamento continua ligado ao turno. O teste de preferências usa um nome diferente por processo e apaga só esse arquivo. A sacola é reversível nas lojas. No quarto o jogador marca o aluguel. Dormir confirma as despesas.
@@ -139,6 +144,7 @@ New-Item -ItemType Directory -Force -Path build/teste | Out-Null
 & $godot --headless --path . --script tests/duty.gd
 & $godot --path . --script tests/praca.gd --audio-driver Dummy --quit-after 120 -- --no-save
 & $godot --path . --script tests/ruas.gd --audio-driver Dummy --quit-after 390 -- --no-save
+& $godot --path . --script tests/dossie.gd --audio-driver Dummy --quit-after 290 -- --no-save
 & $godot --path . --script tests/tracado.gd --audio-driver Dummy --quit-after 170 -- --no-save
 & $godot --path . --script tests/regioes.gd --audio-driver Dummy --quit-after 640 -- --no-save
 & $godot --headless --path . --script tests/rotinas.gd

@@ -227,7 +227,7 @@ func morning(u,b):
 		u.txt(x,576,u.game.consequence.money([b.wallet,b.needed(),absi(remaining)][i]),25,u.BONE if i<2 else u.RED if remaining>0 else u.AQUA)
 	u.stages(90,615,521,["Preparação","Viagem","Acerto"],0)
 	u.btn("training",90,683,521,46,"Treinamento da central    "+("Ligado" if u.game.training else "Desligado"),5 if u.game.training else 0,17,"order")
-	u.btn("work",90,749,307,66,"Iniciar plantão    ↵" if u.game.design.ready() else "Projetar ferrovia    ↵",2,21)
+	u.btn("work",90,749,307,66,"Assumir o T17    ↵" if u.game.design.ready() else "Projetar ferrovia    ↵",2,21)
 	if u.game.design.ready():
 		u.btn("revise",411,749,200,66,"Editar linha",0,18,"work")
 	else:
@@ -642,6 +642,7 @@ func home(u,b,final):
 	u.txt(91,154,("Fim da estadia" if b.has_next() else "Fim do contrato") if final else "Acerto da noite   /   %d"%[b.shift+1],34,u.BONE,u.title)
 	u.line(91,178,610,178)
 	if final:
+		u.game.dossier.preview(u,b)
 		var journeys=b.summary_trips()
 		var names=b.dead(journeys)
 		u.txt(91,219,"%d trechos    /    %d %s    /    Saldo   %s"%[journeys.size(),names.size(),"morte" if names.size()==1 else "mortes",u.game.consequence.money(b.wallet)],22,u.RED if names else u.AQUA)

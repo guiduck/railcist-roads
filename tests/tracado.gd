@@ -136,4 +136,4 @@ func run():
 	g.act("buy")
 	assert(b.cash==funds and b.arrival_time()==preview)
 	print("OK: atlas, desenho, seleção de cidades, vilas, previsão, edição, caixa e geometria do T17.")
-	quit()
+	g.shutdown()

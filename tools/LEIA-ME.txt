@@ -16,6 +16,17 @@ Seu primeiro plantão
    e o bonde. Leve o jantar para casa e confira as contas no quarto.
    Dormir salva o progresso automaticamente neste computador.
 
+Do projeto à operação
+
+A primeira manhã de cada região começa na mesa de projetos. Nos turnos
+seguintes você assume a linha pronta. Enter pula a transição sem partir.
+
+No fim da estadia, aperte Tab para ver o Dossiê do maquinista. No fim do
+contrato ele reúne todas as regiões. Para comparar com um amigo, clique
+em “Copiar meu código” e mande a mensagem inteira. Copie o código dele
+e clique em “Colar código”. Só entram dilemas em comum. Os códigos não
+incluem dados pessoais. O jogo vem sem servidor de estatísticas ativo.
+
 Esc abre a pausa durante a viagem. Ali você pode ajustar volume, tremor
 e tempo de decisão. A demo contém acidentes fatais e desmembramento em
 voxel. Ative “Impacto reduzido” antes da viagem se preferir.

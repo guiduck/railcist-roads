@@ -881,6 +881,10 @@ func _draw():
 			var p=Vector2(fposmod(i*213.57-timer*32,1600),fposmod(i*i*.77+timer*(570+i%7*45),930)-30)
 			draw_line(p,p+Vector2(-.64,8+i%12),Color(.74,.87,1,.17),1)
 	if game.working:
+		if game.handoff.active:
+			game.handoff.draw(self)
+			mouse_default_cursor_shape=CURSOR_ARROW
+			return
 		if game.state=="brief" and game.hide_ui and not (game.paused or game.phone or game.influence or game.order_open or game.details>=0 or game.citizen>=0):
 			mouse_default_cursor_shape=CURSOR_ARROW
 			return
@@ -898,6 +902,8 @@ func _draw():
 			center(800,56,game.message,18,GOLD)
 		if game.paused or game.details>=0 or game.citizen>=0:
 			modal()
+		if game.dossier.opened:
+			game.dossier.draw(self)
 		mouse_default_cursor_shape=CURSOR_POINTING_HAND if at(mouse) not in ["","panel"] else CURSOR_ARROW
 		return
 	if game.hide_ui:

@@ -65,10 +65,10 @@ def main():
         with zipfile.ZipFile(temp / name) as package:
             package.extractall(check)
         log = temp / "abertura.log"
-        run([check / exe, "--headless", "--quit-after", "60", "--log-file", log,
-             "--", "--no-save"], check)
+        run([check / exe, "--headless", "--log-file", log,
+             "--", "--no-save", "--smoke-demo"], check, timeout=60)
         content = log.read_text(encoding="utf-8")
-        if "ERROR:" in content or "Godot Engine" not in content:
+        if "ERROR:" in content or "DEMO_READY" not in content:
             raise SystemExit(content or "Log de teste vazio.")
         digest = hashlib.sha256((temp / name).read_bytes()).hexdigest()
         (temp / "SHA256.txt").write_text(f"{digest}  {name}\n", encoding="ascii")

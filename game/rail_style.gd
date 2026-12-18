@@ -43,10 +43,12 @@ static func news(u,b):
 	u.txt(908,77,REPORTS[b.biome()][b.shift] if b.region<3 else b.mail()[0]+"    •    "+b.zone()[0],17,u.BONE,u.normal)
 
 static func timetable(u,b):
-	u.box(705,698,831,157)
-	u.symbol("assume",741,728,23,u.GOLD)
-	u.txt(765,735,"T17    /    "+b.REGIONS[b.region][0].to_upper(),17,u.GOLD)
-	u.txt(1106,735,"Chegue no prazo e proteja os moradores.",18,u.BONE,u.normal)
+	var live=u.game.design.ready()
+	var accent=u.AQUA if live else u.GOLD
+	u.box(705,698,831,157,u.INK,accent)
+	u.symbol("assume" if live else "work",741,728,23,accent)
+	u.txt(765,735,"MAQUINISTA    /    T17" if live else "PROJETISTA    /    NOVA LINHA",17,accent)
+	u.txt(1064,735,"Linha em serviço. Hoje você parte de "+b.origin()+"." if live else "Escolha quais cidades vão receber os trilhos.",18,u.BONE,u.normal)
 	var gap=585.0/b.legs()
 	for j in range(b.legs()):
 		var x=817+j*gap
@@ -57,7 +59,8 @@ static func timetable(u,b):
 		var x=817+j*gap
 		var i=b.station(j)
 		Station.badge(u,i,x,779)
-		u.center(x,821,b.STOPS[i],19,u.BONE)
+		var open_stop=not live and j>0 and j<b.legs()
+		u.center(x,821,"A escolher" if open_stop else b.STOPS[i],19,u.GOLD if open_stop else u.BONE)
 		u.center(x,843,"Saída "+b.HOURS[0] if j==0 else "Até "+b.deadline(j-1),16,u.GOLD if j==0 else u.AQUA)
 
 static func dial(u,x,y,portion,tint,held):

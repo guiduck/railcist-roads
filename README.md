@@ -1,6 +1,6 @@
 # Railcist Roads
 
-**[Baixar a demo v0.1.0 · Windows 64 bits](https://github.com/guiduck/railcist-roads/releases/download/v0.1.0/Railcist-Roads-Demo-v0.1.0-Windows-x64.zip)** · [Versões](VERSOES.md) · [Relatar problema](https://github.com/guiduck/railcist-roads/issues)
+**[Baixar a demo v0.2.0 · Windows 64 bits](https://github.com/guiduck/railcist-roads/releases/download/v0.2.0/Railcist-Roads-Demo-v0.2.0-Windows-x64.zip)** · [Versões](VERSOES.md) · [Relatar problema](https://github.com/guiduck/railcist-roads/issues)
 
 Você é o maquinista 041 da cooperativa de Nara. Além de dirigir o T17, você participa do projeto da linha. A família acompanha você de março de 1997 a fevereiro de 1998. São três países fictícios, seis estadias, 30 plantões e 80 trechos.
 
@@ -8,7 +8,7 @@ Você é o maquinista 041 da cooperativa de Nara. Além de dirigir o T17, você 
 
 ## Jogar
 
-Extraia o ZIP da demo e abra **Railcist Roads Demo v0.1.0.exe**. O arquivo LEIA-ME inclui os controles para o primeiro turno. A demo roda offline e inclui toda a campanha atual. Se já jogava o protótipo neste computador, ela usa o mesmo progresso local.
+Extraia o ZIP da demo e abra **Railcist Roads Demo v0.2.0.exe**. O arquivo LEIA-ME inclui os controles para o primeiro turno. A demo roda offline e inclui toda a campanha atual. Se já jogava o protótipo neste computador, ela usa o mesmo progresso local.
 
 Para editar, importe [project.godot](project.godot) no Godot 4.6.1 e pressione F5. Para gerar o ZIP, consulte [Como empacotar](VERSOES.md#como-empacotar).
 
@@ -34,6 +34,8 @@ A marcha original [Linha de Cobre](tools/linha_de_cobre.py) acompanha a viagem. 
 Na abertura, a placa do T17 mostra a saída e os prazos. Compare o dinheiro no bolso com as contas previstas antes de sair. Na pausa, **Esc** abre os atalhos da etapa atual. O jogo lembra o tempo de decisão, o som, o tremor e a intensidade dos acidentes neste computador.
 
 ### Construir a ferrovia
+
+Cada concessão começa na mesa de projetos. O mapa destaca a origem e o destino fixos. Com a linha entregue, você assume o T17 e vê a primeira parada, o prazo e a sinalização instalada. Nas manhãs seguintes a central chama você direto para a cabine. Clique ou aperte **Enter** para pular a transição sem despachar o trem.
 
 1. Clique em **Projetar ferrovia** e escolha uma das três cidades em dourado a cada ligação. A partida e o destino final são do contrato. Os atalhos **1**, **2** e **3** criam sugestões editáveis de rota direta, contorno da serra ou atendimento às vilas.
 2. Desenhe com o botão esquerdo entre estações conectadas. Clique no terreno para marcar uma curva, arraste o ponto para ajustar, use o botão direito para apagar e **Z** para desfazer. A linha avança ao longo do eixo leste–oeste. Cada plataforma reserva 62 m para os desvios.
@@ -123,6 +125,16 @@ Experimente conversar com Bia na primeira noite. Ao reencontrar alguém, um cora
 
 O contrato usa `user://plantao_celular.cfg`. Um salvamento da versão de cinco dias abre na Baía das Lanternas. Sair antes de dormir descarta o plantão em curso. A transferência também grava o progresso.
 
+## Dossiê do maquinista
+
+Depois da quinta noite, clique em **Ver grupos e comparar** ou aperte **Tab**. Na transferência, o dossiê cobre a estadia que terminou. No fim do contrato, ele reúne as seis regiões. Use as abas de gênero, religião, faixa etária, profissão e região. As setas mudam a página.
+
+Cada participante escalado para o dilema conta uma vez por trecho, inclusive quem saiu da passagem com ajuda do guarda, da brigada ou de uma freada. Se um morador aparece outra vez, é um novo encontro. A sobrevivência divide salvos por encontros. Os destaques usam totais e desconsideram campos sem informação. As colunas mostram resultados das viagens e não permitem deduzir a intenção de quem jogou. Viagens salvas antes da v0.2.0 continuam no resumo financeiro e no registro de óbitos, mas ficam fora do dossiê.
+
+**Amigo** funciona offline. Clique em **Copiar meu código** e envie o texto inteiro. Seu amigo pode colar esse texto no dossiê dele com **Colar código**. O código contém identificadores abreviados dos dilemas, uma marca aleatória da partida e as decisões de via, espera e mortes, sem nomes ou perfil do jogador. Uma nova colagem substitui a comparação anterior. Os códigos servem para comparação informal.
+
+**Comunidade** usa as respostas disponíveis no servidor opcional no momento de cada chegada. A demo vem sem servidor configurado. O relatório compara os mesmos dilemas e participantes, exclui a viagem enviada pelo jogador e calcula a média por situação, para que uma situação popular não domine as demais. As amostras contam viagens, não jogadores únicos. A opção de enviar uma viagem continua no comprovante de chegada.
+
 ## Comparar escolhas
 
 Cada chegada registra uma viagem em `user://escolhas_v1.cfg`. **Comparar escolhas** mostra vias, esperas com e sem atraso, mortes individuais e tamanho da amostra. No contrato, uma espera significa pelo menos um minuto na aproximação ou uma freada. Na gestão, conta o tempo adicional voluntário na passagem. Uma morte indica o desfecho da viagem. Não é uma medida da intenção de quem jogou. O jogo compara o mesmo modo, serviço, evento e elenco. O plantão com brigadas inicia uma amostra separada. A amostra local inclui a viagem atual. A comparação com a comunidade desconta a resposta atual quando enviada. Uma pessoa pode jogar mais de uma vez.
@@ -135,7 +147,7 @@ python tools/choices_server.py --db "$env:LOCALAPPDATA\RailcistChoices.sqlite3"
 
 ```powershell
 $env:RAILCIST_STATS_URL = 'http://127.0.0.1:8751'
-& '.\DEMO-ATUAL\JOGAR\Railcist Roads Demo v0.1.0.exe'
+& '.\DEMO-ATUAL\JOGAR\Railcist Roads Demo v0.2.0.exe'
 ```
 
 Quando há um servidor configurado, o jogo consulta `GET /v1/choices/<código da situação>` na chegada. A consulta não inclui o perfil nem a resposta. Havendo outras viagens, o resumo da comunidade aparece automaticamente. Se a amostra estiver vazia ou a conexão falhar, o resumo identifica as viagens deste PC.

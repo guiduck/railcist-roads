@@ -671,6 +671,7 @@ func file_trip():
 		victims.append(name_card(i)[0])
 	var amount=trip_pay()
 	var slip={"lane":selected,"guard":guard,"stop":stopped,"dead":victims,"pay":amount,"service":day,"shift":shift}
+	slip.census=preload("res://game/dossier.gd").capture(self)
 	var next_service=2 if legs()==3 and day<2 else 0
 	var coaches=2 if next_service==2 else 1
 	slip.destination=destination()

@@ -246,7 +246,7 @@ func editor(u,b):
 			break
 		origin=i
 	u.box(26,24,470,87)
-	u.txt(52,57,"%s    /    LINHA %02d DE 06"%[b.NATIONS[b.biome()].to_upper(),b.region+1],16,u.GOLD)
+	u.txt(52,57,"ENGENHARIA    /    %s    •    %02d DE 06"%[b.NATIONS[b.biome()].to_upper(),b.region+1],16,u.GOLD)
 	u.txt(52,92,"Escolha a próxima cidade" if pending else "Traçar ferrovia",29,u.BONE,u.title)
 	u.btn("atlas",512,26,210,52,"Mapa mundial",0,17,"scale")
 	u.btn("undo" if plan.history else "",735,26,176,52,"Desfazer   Z",0 if plan.history else 3,17,"back")
